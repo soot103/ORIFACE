@@ -1,0 +1,94 @@
+/* Glitch is an event. Everything here runs on steps, briefly, and is removed. */
+
+@keyframes organ-in {
+  0% { opacity: 0; transform: translate(-8px, -6px); clip-path: inset(0 0 100% 0); }
+  16% { opacity: 1; transform: translate(6px, 0); clip-path: inset(0 0 68% 0); }
+  32% { transform: translate(-4px, 3px); clip-path: inset(52% 0 0 0); }
+  48% { transform: translate(3px, 0); clip-path: inset(10% 0 46% 0); }
+  64% { transform: translate(-2px, -1px); clip-path: inset(0 0 26% 0); }
+  80% { transform: translate(1px, 0); clip-path: inset(38% 0 0 0); }
+  100% { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+
+.organ.materialising {
+  animation: organ-in 320ms steps(4, end) both;
+}
+
+@keyframes glitch-rgb {
+  0% {
+    border-color: var(--glow-cv);
+    box-shadow: -3px 0 0 var(--glow-cv), 3px 0 0 var(--glow-audio);
+  }
+  45% {
+    border-color: var(--glow-audio);
+    box-shadow: 3px 0 0 var(--glow-cv), -3px 0 0 var(--glow-audio);
+  }
+  100% {
+    border-color: var(--bone);
+    box-shadow: none;
+  }
+}
+
+.organ.glitch-rgb {
+  animation: glitch-rgb 180ms steps(3, end) 1;
+}
+
+@keyframes glitch-clip {
+  0% { border-color: var(--wound); outline: 3px solid var(--wound); outline-offset: 3px; }
+  35% { border-color: var(--glow-cv); outline-color: var(--glow-cv); }
+  70% { border-color: var(--glow-audio); outline-color: var(--glow-audio); }
+  100% { border-color: var(--bone); outline-color: transparent; }
+}
+
+/* Damage touches the border and the shadow, never the plates or labels. */
+.organ.glitch-clip {
+  animation: glitch-clip 500ms steps(5, end) 1;
+}
+
+.organ.glitch-clip::before {
+  opacity: 1;
+  border-color: var(--wound);
+}
+
+@keyframes glitch-rgb-text {
+  0% { text-shadow: -4px 0 var(--glow-cv), 4px 0 var(--glow-audio); transform: translateX(2px); }
+  40% { text-shadow: 3px 0 var(--glow-cv), -3px 0 var(--glow-audio); transform: translateX(-2px); }
+  70% { text-shadow: -2px 0 var(--glow-cv), 2px 0 var(--glow-audio); transform: translateX(1px); }
+  100% { text-shadow: none; transform: none; }
+}
+
+.brand-name.glitch-rgb-text {
+  animation: glitch-rgb-text 400ms steps(4, end) 1;
+}
+
+@keyframes intro-mark {
+  0% { opacity: 0; transform: translate(-18px, 0); }
+  25% { opacity: 1; transform: translate(10px, -2px); }
+  55% { transform: translate(-6px, 1px); }
+  80% { transform: translate(2px, 0); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes intro-slice-a {
+  0% { transform: translate(-24px, 0); opacity: 0; }
+  40% { transform: translate(12px, 0); opacity: 1; }
+  70% { transform: translate(-4px, 0); }
+  100% { transform: none; opacity: 1; }
+}
+
+@keyframes intro-slice-b {
+  0% { transform: translate(22px, 0); opacity: 0; }
+  40% { transform: translate(-10px, 0); opacity: 1; }
+  70% { transform: translate(3px, 0); }
+  100% { transform: none; opacity: 1; }
+}
+
+@keyframes intro-start {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes intro-leave {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}

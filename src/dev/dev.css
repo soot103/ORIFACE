@@ -50,14 +50,16 @@ body {
   outline: none;
 }
 
+/* The same outline wordmark as the instrument's top bar, so the two pages
+   read as one product. Wound orange is for damage only, never for a title. */
 .dev-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 40px;
-  line-height: 0.9;
-  font-weight: 400;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--wound);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--static);
   text-transform: uppercase;
 }
 
@@ -65,7 +67,7 @@ body {
   margin-left: auto;
   font-size: 11px;
   letter-spacing: 0.14em;
-  color: var(--wound);
+  color: var(--ash);
 }
 
 /* -------------------------------------------------------------------- grid */
@@ -102,14 +104,14 @@ body {
 
 .dev-card h2 {
   margin: 0;
-  padding: 4px 8px;
+  padding: 5px 8px;
   background: var(--bone);
   color: var(--abyss);
-  font-family: var(--font-display);
-  font-size: 22px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   line-height: 1;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
 }
 
 .dev-note {
@@ -135,15 +137,21 @@ body {
 /* ----------------------------------------------------------------- buttons */
 
 .dev-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   background: var(--bone);
   color: var(--abyss);
   border: 3px solid var(--abyss);
+  font-family: var(--font-mono);
   font-size: 12px;
+  line-height: 1;
   letter-spacing: 0.1em;
-  padding: 7px 10px;
-  min-height: 34px;
+  padding: 0 12px;
+  height: 38px;
   cursor: pointer;
-  box-shadow: 3px 3px 0 var(--void);
+  box-shadow: 4px 4px 0 var(--void);
 }
 
 .dev-btn:hover:not(:disabled),
@@ -153,16 +161,11 @@ body {
 }
 
 a.dev-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   text-decoration: none;
-  font-family: inherit;
-  font-weight: 500;
 }
 
 .dev-btn:active:not(:disabled) {
-  transform: translate(3px, 3px);
+  transform: translate(4px, 4px);
   box-shadow: none;
 }
 
@@ -180,8 +183,8 @@ a.dev-btn {
 }
 
 .dev-btn.tiny {
-  min-height: 26px;
-  padding: 2px 6px;
+  height: 28px;
+  padding: 0 6px;
   font-size: 11px;
   box-shadow: none;
   border-width: 2px;

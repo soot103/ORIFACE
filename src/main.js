@@ -1,4 +1,3 @@
-import '@fontsource/anton/400.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import './style.css';
@@ -333,7 +332,7 @@ if (seen) {
 }
 
 // A small, honest handle for the curious and for automated checks.
-window.ORIFICE = {
+window.ORIFACE = {
   engine,
   rack,
   patch: () => engine.serialize(),
@@ -358,6 +357,6 @@ window.ORIFICE = {
     off.load(patch || engine.serialize());
     return renderOffline(Engine, off, seconds);
   },
-  help: () => console.info('ORIFICE: window.ORIFICE.patch() / .loadPatch(patch) / .transport() / .clear() / .renderTest() / .quality() / .flushSave() / .rack / .engine'),
+  help: () => console.info('ORIFACE: window.ORIFACE.patch() / .loadPatch(patch) / .transport() / .clear() / .renderTest() / .quality() / .flushSave() / .rack / .engine'),
   flushSave,
 };

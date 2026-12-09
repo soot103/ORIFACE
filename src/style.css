@@ -2,7 +2,7 @@
 @import './styles/slab.css';
 @import './styles/glitch.css';
 
-/* ORIFICE — the shell. Hard slabs, a waterline, and the ocean underneath. */
+/* ORIFACE — the shell. Hard slabs, a waterline, and the ocean underneath. */
 
 #app {
   display: flex;
@@ -28,7 +28,7 @@
   z-index: 7000;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   flex: 0 0 auto;
   min-height: 76px;
   padding: 6px 14px;
@@ -36,6 +36,33 @@
   border-bottom: 3px solid var(--bone);
   flex-wrap: wrap;
 }
+
+/* One height for every control in the top bar, so the row reads as one line
+   of hardware. The buttons, the tempo box and the load meter all match. */
+#bar #play,
+#bar .tempo,
+#bar .load-wrap {
+  height: 52px;
+  box-sizing: border-box;
+}
+
+#bar .tempo {
+  padding: 0 6px;
+  grid-template-rows: 1fr auto;
+  align-content: stretch;
+}
+
+#bar #bpm-val {
+  font-size: 26px;
+  padding: 0 4px;
+}
+
+#bar .tempo-label {
+  padding: 0 0 3px;
+  font-size: 10px;
+}
+
+
 
 #bar::after {
   content: '';
@@ -54,19 +81,17 @@
   min-width: 0;
 }
 
+/* The wordmark is plain white text in the body font: no outline, no dither,
+   no stroke. It sits in the same family as every label on the page. */
 .brand-name {
   display: block;
-  font-family: var(--font-display);
-  font-size: clamp(40px, 5vw, 64px);
-  line-height: 0.85;
-  letter-spacing: -0.02em;
-  color: transparent;
-  background-image: var(--tile-bone-75);
-  background-size: 8px 8px;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-stroke: 1px var(--glow-cv);
-  margin-left: -4px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1;
+  letter-spacing: 0.24em;
+  color: var(--static);
+  margin-left: 2px;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -79,12 +104,12 @@
 }
 
 #play {
-  font-family: var(--font-display);
-  font-size: 26px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 16px;
   line-height: 1;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.16em;
   min-width: 116px;
-  height: 52px;
   padding: 0 16px;
   background: transparent;
   color: var(--bone);
@@ -148,36 +173,27 @@
   min-width: 68px;
 }
 
+/* The load meter is a small box in the same family as the tempo box: a bone
+   frame, a silt face, and one row of blocks that fills from the left. */
 .load-wrap {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 2px 0;
-}
-
-.load-label {
-  font-size: 12px;
-  line-height: 1;
-  letter-spacing: 0.14em;
-  color: var(--ash);
+  justify-content: center;
+  padding: 0 8px;
+  border: 3px solid var(--bone);
   background: var(--silt);
-  padding: 4px 6px;
 }
 
 #load {
   display: flex;
-  flex-direction: column-reverse;
-  gap: 1px;
-  padding: 2px;
-  border: 1px solid var(--slag);
-  background: var(--abyss);
+  align-items: center;
+  gap: 3px;
 }
 
 #load i {
   display: block;
-  width: 12px;
-  height: 3px;
+  width: 7px;
+  height: 16px;
   background: var(--slag);
 }
 
@@ -194,13 +210,19 @@
 }
 
 .tbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   background: var(--bone);
   color: var(--abyss);
   border: 3px solid var(--abyss);
+  font-family: var(--font-mono);
   font-size: 12px;
+  line-height: 1;
   letter-spacing: 0.1em;
-  padding: 8px 12px;
-  min-height: 38px;
+  padding: 0 12px;
+  height: 38px;
   cursor: pointer;
   box-shadow: 4px 4px 0 var(--void);
   transition: none;
@@ -238,9 +260,9 @@
 }
 
 .tbtn.tiny {
-  min-height: 28px;
+  height: 28px;
   min-width: 30px;
-  padding: 4px 6px;
+  padding: 0 6px;
   font-size: 16px;
   box-shadow: none;
   border-width: 2px;
@@ -253,9 +275,6 @@
 
 /* A link that wears a button: the way to the dev page. */
 a.tbtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   text-decoration: none;
   font-size: 11px;
   letter-spacing: 0.12em;
@@ -403,10 +422,11 @@ body.sewing {
 }
 
 .drawer-title {
-  font-family: var(--font-display);
-  font-size: 22px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
   line-height: 1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.16em;
   color: var(--abyss);
   background: var(--bone);
   padding: 4px 10px;
@@ -423,18 +443,24 @@ body.sewing {
   scrollbar-width: thin;
 }
 
+/* Every chip is the same height and the same width, so the tray is a grid of
+   equal tags. The glyph slot is always reserved, so a hover never resizes a
+   chip. */
 .chip {
   display: flex;
   align-items: center;
   gap: 8px;
   flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 176px;
+  height: 44px;
   background: var(--bone);
   color: var(--abyss);
   border: 3px solid var(--abyss);
-  padding: 5px 8px 5px 7px;
-  min-height: 44px;
+  padding: 0 8px 0 7px;
   cursor: pointer;
   box-shadow: 4px 4px 0 var(--void);
+  text-align: left;
 }
 
 .chip-punch {
@@ -450,26 +476,34 @@ body.sewing {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  line-height: 1.05;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  line-height: 1;
 }
 
 .chip-name {
-  font-family: var(--font-display);
-  font-size: 18px;
-  letter-spacing: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.02em;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .chip-sub {
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  font-size: 10px;
+  letter-spacing: 0.14em;
   color: var(--abyss);
-  opacity: 0.8;
+  opacity: 0.7;
 }
 
 .chip-glyph {
   width: 40px;
   height: 20px;
+  margin-left: auto;
   opacity: 0;
   flex: 0 0 auto;
 }
@@ -562,11 +596,11 @@ body.sewing {
 
 .modal-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 26px;
+  font-family: var(--font-mono);
+  font-size: 15px;
   line-height: 1;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -612,10 +646,10 @@ body.sewing {
   margin: 16px 0 8px;
   background: var(--silt);
   color: var(--bone);
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   padding: 4px 6px;
   text-transform: uppercase;
 }
@@ -658,10 +692,11 @@ body.sewing {
 }
 
 .spec-name {
-  font-family: var(--font-display);
-  font-size: 20px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -864,53 +899,29 @@ body.sewing {
   pointer-events: none;
 }
 
+/* The start screen carries the same plain white wordmark as the top bar. */
 .intro-mark {
   position: relative;
-  font-family: var(--font-display);
-  font-size: clamp(72px, 17vw, 214px);
-  line-height: 0.85;
-  letter-spacing: -0.03em;
-  color: transparent;
-  background-image: var(--tile-bone-75);
-  background-size: 8px 8px;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-stroke: 2px var(--glow-cv);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: 0.24em;
+  color: var(--static);
   text-transform: uppercase;
   animation: intro-mark 700ms steps(5, end) both;
   pointer-events: none;
 }
 
-.intro-mark::before,
-.intro-mark::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.intro-mark::before {
-  color: var(--glow-cv);
-  clip-path: inset(10% 0 64% 0);
-  animation: intro-slice-a 700ms steps(4, end) both;
-}
-
-.intro-mark::after {
-  color: var(--glow-audio);
-  clip-path: inset(66% 0 4% 0);
-  animation: intro-slice-b 700ms steps(4, end) both;
-}
-
-#arrival.quick .intro-mark,
-#arrival.quick .intro-mark::before,
-#arrival.quick .intro-mark::after {
+#arrival.quick .intro-mark {
   animation-duration: 220ms;
 }
 
 .intro-start {
   margin-top: 34px;
-  font-family: var(--font-display);
-  font-size: 26px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 16px;
   line-height: 1;
   letter-spacing: 0.04em;
   padding: 12px 38px;

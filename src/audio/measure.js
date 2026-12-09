@@ -1,5 +1,5 @@
 // What came out of a render, as numbers. One implementation for the console
-// handle (window.ORIFICE.renderTest) and the audit, so the two cannot drift.
+// handle (window.ORIFACE.renderTest) and the audit, so the two cannot drift.
 
 /** Split a stereo buffer into a mono sum, its side signal, and the metrics. */
 export function measure(buffer, seconds, segments = 4) {

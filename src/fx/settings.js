@@ -1,7 +1,7 @@
 // The machine's few preferences, persisted. Everything is functional: no
 // description copy, just names and values.
 
-const KEY = 'orifice.settings.v1';
+const KEY = 'oriface.settings.v1';
 
 export const DEFAULTS = Object.freeze({
   cableLight: 0.8,

@@ -596,7 +596,7 @@ export async function uiTests() {
     let seen = null;
     const off = onSettings((snap) => { seen = snap; });
     window.dispatchEvent(new StorageEvent('storage', {
-      key: 'orifice.settings.v1',
+      key: 'oriface.settings.v1',
       newValue: JSON.stringify({ ...DEFAULTS, cableLight: 0.55, glitch: 'off' }),
     }));
     off();

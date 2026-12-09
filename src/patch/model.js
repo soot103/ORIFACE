@@ -3,9 +3,9 @@
 import { ORGAN_DEFS, sanitizeParams } from '../audio/organs/index.js';
 import { LIMITS } from '../audio/engine.js';
 
-const BODY = 'orifice.body.v1';
-const KEPT = 'orifice.kept.v1';
-const SEEN = 'orifice.seen.v1';
+const BODY = 'oriface.body.v1';
+const KEPT = 'oriface.kept.v1';
+const SEEN = 'oriface.seen.v1';
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
@@ -104,7 +104,7 @@ export function download(patch) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `orifice-body-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}.json`;
+  a.download = `oriface-body-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();

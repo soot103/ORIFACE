@@ -1,4 +1,4 @@
-// ORIFICE — bit + rate reduction (sample and hold).
+// ORIFACE — bit + rate reduction (sample and hold).
 // rate is a fraction of full sample rate: 1 = transparent, 0.02 = gravel.
 class CrushProcessor extends AudioWorkletProcessor {
   static get parameterDescriptors() {

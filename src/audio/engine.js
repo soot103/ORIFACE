@@ -1,4 +1,4 @@
-// ORIFICE — the body. A patch graph over native Web Audio nodes.
+// ORIFACE — the body. A patch graph over native Web Audio nodes.
 //
 // Every organ exposes inputs (GainNodes) and outputs (AudioNodes). A cable is a
 // GainNode from an output to an input, so any output can drive any input at

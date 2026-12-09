@@ -1,11 +1,12 @@
-/* ORIFICE — one palette, two typefaces, no curves. */
+/* ORIFACE — one palette, two typefaces, no curves. */
 
 :root {
-  /* WATER (backgrounds, deepest to shallowest) */
-  --abyss: #01050a;
-  --trench: #04111a;
-  --silt: #0a1d26;
-  --silt-hi: #10303a;
+  /* WATER (backgrounds, deepest to shallowest). A dark blue sea, not black:
+     the room reads as water, and the jellyfish have something to glow in. */
+  --abyss: #020a1c;
+  --trench: #061a38;
+  --silt: #0a2244;
+  --silt-hi: #10305c;
 
   /* CONCRETE (brutalist structure) */
   --bone: #e8e2d0;
@@ -24,7 +25,8 @@
   --void: #000000;
 
   --dither-cell: 2px;
-  --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  /* One family for the whole application: the wordmark, the labels and the
+     values all share it. */
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
   color-scheme: dark;

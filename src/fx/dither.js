@@ -1,4 +1,4 @@
-// Ordered dithering. Every soft thing in ORIFICE — fog, glow, shadow, shading —
+// Ordered dithering. Every soft thing in ORIFACE — fog, glow, shadow, shading —
 // is a Bayer threshold, never a blur and never random noise. Tiles are baked
 // once into integer-pixel canvases and reused; nothing dithers per frame.
 
@@ -85,10 +85,10 @@ export function installDitherVars() {
     bone: token('--bone', '#e8e2d0'),
     ash: token('--ash', '#8d9c98'),
     wound: token('--wound', '#ff5a1f'),
-    silt: token('--silt', '#0a1d26'),
-    siltHi: token('--silt-hi', '#10303a'),
-    trench: token('--trench', '#04111a'),
-    abyss: token('--abyss', '#01050a'),
+    silt: token('--silt', '#0a2244'),
+    siltHi: token('--silt-hi', '#10305c'),
+    trench: token('--trench', '#061a38'),
+    abyss: token('--abyss', '#020a1c'),
   };
   for (const [name, color] of Object.entries(colors)) {
     // 75% is dense texture (text fills); 50% is the panel shadow and the halo; 25% is body shading.

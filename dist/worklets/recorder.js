@@ -1,4 +1,4 @@
-// ORIFICE — float32 capture. Used by LEECH to swallow four seconds of the world.
+// ORIFACE — float32 capture. Used by LEECH to swallow four seconds of the world.
 const MAX_SAMPLES = 48000 * 8;
 
 class RecorderProcessor extends AudioWorkletProcessor {

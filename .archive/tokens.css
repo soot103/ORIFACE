@@ -1,0 +1,69 @@
+/* ORIFACE — one palette, two typefaces, no curves. */
+
+:root {
+  /* WATER (backgrounds, deepest to shallowest) */
+  --abyss: #01050a;
+  --trench: #04111a;
+  --silt: #0a1d26;
+  --silt-hi: #10303a;
+
+  /* CONCRETE (brutalist structure) */
+  --bone: #e8e2d0;
+  --ash: #8d9c98;
+  --slag: #2a3a3c;
+
+  /* BIOLUMINESCENCE (signal; each signal type owns a colour) */
+  --glow-audio: #2bfff0;
+  --glow-cv: #ff2fa6;
+  --glow-gate: #c8ff00;
+  --glow-seq: #8a5cff;
+
+  /* DAMAGE */
+  --wound: #ff5a1f;
+  --static: #ffffff;
+  --void: #000000;
+
+  --dither-cell: 2px;
+  --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--abyss);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+body {
+  overflow: hidden;
+}
+
+button {
+  font-family: var(--font-mono);
+  border-radius: 0;
+}
+
+canvas {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+}
+
+::selection {
+  background: var(--glow-audio);
+  color: var(--abyss);
+}

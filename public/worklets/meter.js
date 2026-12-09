@@ -1,4 +1,4 @@
-// ORIFICE — meter / gate detector.
+// ORIFACE — meter / gate detector.
 // Reports peak, rms and last sample to the main thread, and posts gate edges.
 // A gate input is any signal at all: audio into a gate just triggers on threshold.
 class MeterProcessor extends AudioWorkletProcessor {

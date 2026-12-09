@@ -1,40 +1,28 @@
-# ORIFICE
+# ORIFACE
 
 A browser modular instrument built from modules. Any output jack can be patched into any input jack: audio into a gate, a gate into a pitch, an output back into its own input. There are no menus; you build each sound by patching cables between modules.
-
-![The instrument running with a patched workspace](docs/room.png)
 
 It needs no account and no server, and no audio leaves your machine. Patches live in `localStorage` and export as JSON.
 
 ## Contents
 
-1. [See it](#see-it)
-2. [Run it](#run-it)
-3. [Build and deploy](#build-and-deploy)
-4. [Patching rules](#patching-rules)
-5. [Controls](#controls)
-6. [Transport, CLOCK and SYNC](#transport-clock-and-sync)
-7. [Modules](#modules)
-8. [Cables and lights](#cables-and-lights)
-9. [Patches and storage](#patches-and-storage)
-10. [The SET card](#the-set-card)
-11. [The dev page](#the-dev-page)
-12. [Tests](#tests)
-13. [Source layout](#source-layout)
-14. [Adding a module](#adding-a-module)
-15. [How the sound is built](#how-the-sound-is-built)
-16. [Browser support and limits](#browser-support-and-limits)
-17. [Archive](#archive)
-18. [License](#license)
-
-## See it
-
-| | |
-|---|---|
-| ![The first screen](docs/start.png) | ![The PATCHES card](docs/patches.png) |
-| The start screen. One click starts the audio, and a returning user goes straight to the workspace. | PATCHES. Load a kept patch, or import and export JSON. |
-| ![The dev page](docs/dev.png) | ![The REFERENCE card](docs/reference.png) |
-| The dev page at `/dev`: settings, engine switches, the patch JSON and an offline signal test. | REFERENCE (the `?` button): gestures, shortcuts and the SYNC rules in one card. |
+1. [Run it](#run-it)
+2. [Build and deploy](#build-and-deploy)
+3. [Patching rules](#patching-rules)
+4. [Controls](#controls)
+5. [Transport, CLOCK and SYNC](#transport-clock-and-sync)
+6. [Modules](#modules)
+7. [Cables and lights](#cables-and-lights)
+8. [Patches and storage](#patches-and-storage)
+9. [The SET card](#the-set-card)
+10. [The dev page](#the-dev-page)
+11. [Tests](#tests)
+12. [Source layout](#source-layout)
+13. [Adding a module](#adding-a-module)
+14. [How the sound is built](#how-the-sound-is-built)
+15. [Browser support and limits](#browser-support-and-limits)
+16. [Archive](#archive)
+17. [License](#license)
 
 ## Run it
 
@@ -233,10 +221,10 @@ Storage keys (in `localStorage`):
 
 | Key | Contents |
 |---|---|
-| `orifice.body.v1` | The current workspace. Saved about 450 ms after the last change. |
-| `orifice.kept.v1` | The kept patches (newest first, up to 24). |
-| `orifice.seen.v1` | `1` after the first visit, so the start screen is skipped. |
-| `orifice.settings.v1` | The SET preferences. |
+| `oriface.body.v1` | The current workspace. Saved about 450 ms after the last change. |
+| `oriface.kept.v1` | The kept patches (newest first, up to 24). |
+| `oriface.seen.v1` | `1` after the first visit, so the start screen is skipped. |
+| `oriface.settings.v1` | The SET preferences. |
 
 PATCHES lists the kept patches with their module count and the time they were saved. You can load a kept patch or remove it. EXPORT JSON downloads the current workspace, and IMPORT JSON opens a patch file. Loading a patch replaces the workspace, so use KEEP first if you want to save the current one.
 
@@ -256,8 +244,6 @@ RESET puts all five back to their default values. The settings are shared with t
 
 Open `/dev` in the address bar. There is no link to it in the instrument, and search engines are asked to skip it. The address is public on the deployed site.
 
-![The dev page](docs/dev.png)
-
 It has four cards, plus the instrument in a frame:
 
 - SETTINGS: the same five preferences as the SET card. Both are built from the same list and the same builder, so they cannot drift apart.
@@ -266,12 +252,12 @@ It has four cards, plus the instrument in a frame:
   - FORCE REDUCED DRAWING, which turns reduced drawing on by hand;
   - FRAME, the frame time as this page measures it.
 - PATCH: the current workspace as JSON, with SAVE COPY TO FILE and READ AGAIN.
-- SIGNAL TEST: renders the workspace without speakers for 0.2 to 8 seconds and measures it. It is the same check as `ORIFICE.renderTest()` in the Console.
+- SIGNAL TEST: renders the workspace without speakers for 0.2 to 8 seconds and measures it. It is the same check as `ORIFACE.renderTest()` in the Console.
 - INSTRUMENT: the real page in a frame, with RELOAD INSTRUMENT. If the frame shows the start screen, click it once.
 
-The dev page has no engine code of its own. Every action goes through the `window.ORIFICE` handle of the frame.
+The dev page has no engine code of its own. Every action goes through the `window.ORIFACE` handle of the frame.
 
-### The `window.ORIFICE` handle
+### The `window.ORIFACE` handle
 
 The instrument exposes a small handle in the Console:
 
@@ -335,7 +321,6 @@ src/
   dev/main.js           the dev page
 tests/                  the browser tests
 archive/                parts kept for later (see Archive)
-docs/                   the images used in this file
 ```
 
 ## Adding a module

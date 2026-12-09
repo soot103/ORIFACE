@@ -15,10 +15,10 @@ function read(name, fallback = '#000000') {
 }
 
 // Water
-export const abyss = () => read('--abyss', '#01050a');
-export const trench = () => read('--trench', '#04111a');
-export const silt = () => read('--silt', '#0a1d26');
-export const siltHi = () => read('--silt-hi', '#10303a');
+export const abyss = () => read('--abyss', '#020a1c');
+export const trench = () => read('--trench', '#061a38');
+export const silt = () => read('--silt', '#0a2244');
+export const siltHi = () => read('--silt-hi', '#10305c');
 
 // Concrete
 export const bone = () => read('--bone', '#e8e2d0');

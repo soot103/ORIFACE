@@ -82,9 +82,9 @@ function touch(frame) {
 async function boot(frame) {
   return until(() => {
     const w = win(frame);
-    if (!w.ORIFICE) return null;
+    if (!w.ORIFACE) return null;
     const arrival = doc(frame).getElementById('arrival');
-    if (!arrival || arrival.hidden) return w.ORIFICE;
+    if (!arrival || arrival.hidden) return w.ORIFACE;
     if (!arrival.classList.contains('on')) return null;
     touch(frame);
     return null;
@@ -125,7 +125,7 @@ export async function shellTests() {
   });
 
   await check('RUN and STOP drive the transport and the button says so', async () => {
-    const app = win(frame).ORIFICE;
+    const app = win(frame).ORIFACE;
     const play = doc(frame).getElementById('play');
     let ticks = 0;
     const off = app.engine.on('clock', () => { ticks++; });
@@ -144,7 +144,7 @@ export async function shellTests() {
   });
 
   await check('the BPM buttons move the tempo and the readout', async () => {
-    const app = win(frame).ORIFICE;
+    const app = win(frame).ORIFACE;
     const up = doc(frame).getElementById('bpm-up');
     const down = doc(frame).getElementById('bpm-down');
     const val = () => Number(doc(frame).getElementById('bpm-val').textContent);
@@ -163,7 +163,7 @@ export async function shellTests() {
   });
 
   await check('a graft from the drawer reaches the room and the autosave', async () => {
-    const app = win(frame).ORIFICE;
+    const app = win(frame).ORIFACE;
     app.engine.clear();
     const pick = doc(frame).querySelector('.drawer-list .chip[data-type="wheezer"]');
     assert(pick, 'the drawer has no WHEEZER chip');
@@ -174,17 +174,17 @@ export async function shellTests() {
     assert(doc(frame).querySelector('.organ[data-type="wheezer"]'), 'the grafted organ has no panel');
     // Saving is debounced; leaving the tab must flush it.
     app.flushSave();
-    const saved = JSON.parse(win(frame).localStorage.getItem('orifice.body.v1') || 'null');
+    const saved = JSON.parse(win(frame).localStorage.getItem('oriface.body.v1') || 'null');
     assert(saved, 'nothing was saved');
     assert(saved.modules.length === 1 && saved.modules[0].type === 'wheezer', `saved ${JSON.stringify(saved.modules.map((m) => m.type))}`);
     return `wheezer · saved`;
   });
 
   await check('KEEP stores the body and PATCHES lists it', async () => {
-    const app = win(frame).ORIFICE;
+    const app = win(frame).ORIFACE;
     doc(frame).getElementById('btn-keep').click();
     const kept = await until(() => {
-      try { return JSON.parse(win(frame).localStorage.getItem('orifice.kept.v1')); } catch { return null; }
+      try { return JSON.parse(win(frame).localStorage.getItem('oriface.kept.v1')); } catch { return null; }
     }, 2000);
     assert(Array.isArray(kept) && kept.length === 1, `kept ${kept ? kept.length : 'nothing'}`);
     assert(kept[0].patch.modules.length === app.engine.modules.size, 'the kept body has the wrong organ count');
@@ -201,13 +201,13 @@ export async function shellTests() {
   });
 
   await check('a kept patch loads through the real dialog', async () => {
-    const app = win(frame).ORIFICE;
+    const app = win(frame).ORIFACE;
     const modal = doc(frame).getElementById('modal');
     const rows = [...modal.querySelectorAll('.spec-pick')];
     assert(rows.length === 1, `${rows.length} rows, want the one kept patch`);
     const pick = rows[0];
     const name = pick.querySelector('.spec-name').textContent;
-    const kept = JSON.parse(win(frame).localStorage.getItem('orifice.kept.v1'))[0];
+    const kept = JSON.parse(win(frame).localStorage.getItem('oriface.kept.v1'))[0];
     assert(name === kept.name, `the dialog listed "${name}", not "${kept.name}"`);
     pick.click();
     assert(await until(() => app.engine.modules.size === kept.patch.modules.length, 4000), `loaded ${app.engine.modules.size} organs, kept patch has ${kept.patch.modules.length}`);
@@ -218,12 +218,12 @@ export async function shellTests() {
 
   await check('reloading the page brings the body back', async () => {
     const w = win(frame);
-    const app = w.ORIFICE;
+    const app = w.ORIFACE;
     app.engine.setBpm(84);
     app.flushSave();
     const want = app.engine.serialize();
     assert(want.modules.length > 0, 'nothing to bring back');
-    w.localStorage.setItem('orifice.seen.v1', '1');
+    w.localStorage.setItem('oriface.seen.v1', '1');
 
     const loaded = new Promise((resolve) => {
       frame.addEventListener('load', () => resolve(true), { once: true });

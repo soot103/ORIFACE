@@ -2,9 +2,8 @@
 //
 // The settings write with the instrument's own storage module, so this page
 // and SET always agree. The instrument runs in a frame below, and every action
-// goes through its window.ORIFICE handle, so no engine logic lives here.
+// goes through its window.ORIFACE handle, so no engine logic lives here.
 
-import '@fontsource/anton/400.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import './dev.css';
@@ -28,7 +27,7 @@ function say(text, tone = 'plain') {
 }
 
 /** The instrument's handle, or null while the frame is still loading. */
-const app = () => (frame.contentWindow && frame.contentWindow.ORIFICE) || null;
+const app = () => (frame.contentWindow && frame.contentWindow.ORIFACE) || null;
 
 /** Run a callback with the frame's handle, with one message when it is not up. */
 function withApp(fn) {
@@ -212,7 +211,7 @@ setInterval(() => {
 // settings it changed here, so the event never reaches this tab for those. It
 // does arrive for a write from the frame, which comes from a different window.
 window.addEventListener('storage', (e) => {
-  if (e.key === null || e.key === 'orifice.settings.v1') paintSettings();
+  if (e.key === null || e.key === 'oriface.settings.v1') paintSettings();
 });
 
 // --------------------------------------------------------------------- start
