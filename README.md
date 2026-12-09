@@ -377,6 +377,13 @@ Then:
 
 You can edit either file and bring it back later.
 
+## Future Goals
+- Fix visuals of all modules, and solidify the overall look
+- Improve effect modules, make them sound a lot better
+  - Adding to this, maybe add a ping pong / stereo delay?
+- Add some new modules
+- Hover for a quick description of a control (reduces confusion about what certain jacks control/send)
+
 ## License
 
 MIT. See `LICENSE`.
