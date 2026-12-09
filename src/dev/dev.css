@@ -1,0 +1,315 @@
+/* DEV — the same palette and slabs as the instrument, laid out as a tool page. */
+
+@import '../styles/tokens.css';
+
+/* The settings rows (.set-row, .set-name, .set-range, .set-val) come from the
+   instrument's own stylesheet, so SET and DEV look the same. */
+@import '../style.css';
+
+body {
+  overflow: auto;
+  background: var(--abyss);
+}
+
+#dev {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------------ top bar */
+
+#dev-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  background: var(--abyss);
+  border-bottom: 3px solid var(--bone);
+}
+
+.dev-back {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--bone);
+  background: transparent;
+  border: 3px solid var(--bone);
+  padding: 6px 10px;
+  text-decoration: none;
+}
+
+.dev-back:hover,
+.dev-back:focus-visible {
+  background: var(--glow-gate);
+  color: var(--abyss);
+  outline: none;
+}
+
+.dev-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 0.9;
+  font-weight: 400;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--wound);
+  text-transform: uppercase;
+}
+
+.dev-tag {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--wound);
+}
+
+/* -------------------------------------------------------------------- grid */
+
+.dev-scroll {
+  flex: 1 1 auto;
+  padding: 16px;
+}
+
+.dev-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.dev-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--silt);
+  color: var(--bone);
+  border: 3px solid var(--bone);
+  box-shadow: 6px 6px 0 var(--void);
+}
+
+.dev-card.wide {
+  grid-column: 1 / -1;
+}
+
+.dev-card h2 {
+  margin: 0;
+  padding: 4px 8px;
+  background: var(--bone);
+  color: var(--abyss);
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.dev-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ash);
+}
+
+.dev-note code {
+  color: var(--glow-audio);
+  font-family: var(--font-mono);
+}
+
+.dev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* ----------------------------------------------------------------- buttons */
+
+.dev-btn {
+  background: var(--bone);
+  color: var(--abyss);
+  border: 3px solid var(--abyss);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  padding: 7px 10px;
+  min-height: 34px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--void);
+}
+
+.dev-btn:hover:not(:disabled),
+.dev-btn:focus-visible {
+  background: var(--glow-gate);
+  outline: none;
+}
+
+a.dev-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.dev-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.dev-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dev-btn.on {
+  background: var(--glow-gate);
+}
+
+.dev-btn.danger {
+  background: var(--wound);
+}
+
+.dev-btn.tiny {
+  min-height: 26px;
+  padding: 2px 6px;
+  font-size: 11px;
+  box-shadow: none;
+  border-width: 2px;
+}
+
+/* --------------------------------------------------------------- settings */
+
+/* The instrument's stylesheet sets body overflow: hidden; this page scrolls. */
+body {
+  overflow: auto;
+}
+
+#app,
+#arrival,
+#whisper,
+#modal {
+  display: none !important;
+}
+
+.set-row {
+  flex-wrap: wrap;
+}
+
+.dev-slider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The switches and segments come from the instrument's stylesheet (.toggle,
+   .seg, .seg-btn); they only need to sit at the right edge of a row. */
+.set-row .toggle {
+  margin-left: auto;
+}
+
+.set-row .seg {
+  margin-left: auto;
+}
+
+/* ------------------------------------------------------------------- code */
+
+.dev-code {
+  margin: 0;
+  max-height: 280px;
+  overflow: auto;
+  padding: 10px;
+  background: var(--abyss);
+  color: var(--bone);
+  border: 2px solid var(--slag);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.55;
+  white-space: pre;
+  scrollbar-width: thin;
+}
+
+.dev-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.dev-field input {
+  width: 90px;
+  padding: 5px 8px;
+  background: var(--abyss);
+  color: var(--bone);
+  border: 2px solid var(--bone);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+/* -------------------------------------------------------------- instrument */
+
+#instrument {
+  display: block;
+  width: 100%;
+  height: min(78vh, 860px);
+  min-height: 420px;
+  background: var(--abyss);
+  border: 3px solid var(--slag);
+}
+
+/* -------------------------------------------------------------------- feed */
+
+#dev-out {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 20;
+  transform: translate(-50%, 10px);
+  max-width: 90vw;
+  padding: 8px 14px;
+  background: var(--bone);
+  color: var(--abyss);
+  border: 3px solid var(--abyss);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms steps(2, end), transform 160ms steps(2, end);
+}
+
+#dev-out.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#dev-out[data-tone='bad'] {
+  background: var(--wound);
+}
+
+/* ------------------------------------------------------------------- small */
+
+@media (max-width: 980px) {
+  .dev-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .set-name {
+    min-width: 120px;
+  }
+
+  .dev-seg {
+    margin-left: 0;
+  }
+}

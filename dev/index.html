@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORIFICE — DEV</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#01050a" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2301050a'/%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23ff5a1f' stroke-width='2'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%2301050a'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="dev">
+      <header id="dev-bar">
+        <a class="dev-back" href="/">← ORIFICE</a>
+        <h1 class="dev-title">DEV</h1>
+        <span class="dev-tag">NOT PART OF THE INSTRUMENT</span>
+      </header>
+
+      <div class="dev-scroll">
+        <main class="dev-grid">
+          <section class="dev-card" id="card-settings">
+            <h2>SETTINGS</h2>
+            <p class="dev-note">
+              Changes save at once and reach the instrument in the tab below. The same
+              controls are in SET inside the instrument.
+            </p>
+            <div class="set-list" id="dev-settings"></div>
+            <div class="dev-actions">
+              <button class="dev-btn" type="button" id="settings-reset">RESET SETTINGS</button>
+            </div>
+          </section>
+
+          <section class="dev-card" id="card-features">
+            <h2>FEATURES</h2>
+            <p class="dev-note">
+              Engine switches for testing. They reset when the instrument reloads.
+            </p>
+            <div class="set-list">
+              <div class="set-row">
+                <span class="set-name">AUTOSAVE DELAY</span>
+                <div class="dev-slider">
+                  <input class="set-range" type="range" id="feat-delay" min="0" max="5000" step="50" aria-label="autosave delay" />
+                  <span class="set-val" id="feat-delay-val">—</span>
+                </div>
+              </div>
+              <div class="set-row">
+                <span class="set-name">FORCE REDUCED DRAWING</span>
+                <button class="toggle" type="button" id="feat-reduced" aria-pressed="false">OFF</button>
+              </div>
+              <div class="set-row">
+                <span class="set-name">FRAME</span>
+                <span class="set-val" id="feat-frame">—</span>
+              </div>
+            </div>
+            <p class="dev-note" id="feat-note">
+              The frame time is read with the page's own sampler; the instrument
+              drops to reduced drawing by itself above about 20 ms per frame.
+            </p>
+          </section>
+
+          <section class="dev-card" id="card-patch">
+            <h2>PATCH</h2>
+            <p class="dev-note">
+              The room as it is now, in the JSON the EXPORT button makes.
+            </p>
+            <pre class="dev-code" id="patch-out">—</pre>
+            <div class="dev-actions">
+              <button class="dev-btn" type="button" id="patch-save">SAVE COPY TO FILE</button>
+              <button class="dev-btn" type="button" id="patch-frame">READ AGAIN</button>
+            </div>
+          </section>
+
+          <section class="dev-card" id="card-test">
+            <h2>SIGNAL TEST</h2>
+            <p class="dev-note">
+              Renders the room without speakers and measures it. This is the same
+              check as <code>ORIFICE.renderTest()</code> in the Console, with plain
+              text output.
+            </p>
+            <label class="dev-field">
+              <span>SECONDS</span>
+              <input type="number" id="test-seconds" min="0.2" max="8" step="0.2" value="2.4" />
+            </label>
+            <div class="dev-actions">
+              <button class="dev-btn" type="button" id="test-run">RENDER + MEASURE</button>
+            </div>
+            <pre class="dev-code" id="test-out">—</pre>
+          </section>
+
+          <section class="dev-card" id="card-audit">
+            <h2>TESTS</h2>
+            <p class="dev-note">
+              The browser tests, opened in a new tab. The audit checks structure,
+              parameters, signals and the UI. The shell runs the real page in a
+              frame and clicks its real buttons. Each page shows its pass and fail
+              count as it runs.
+            </p>
+            <div class="dev-actions">
+              <a class="dev-btn" href="/tests/index.html" target="_blank" rel="noopener" id="test-audit">OPEN AUDIT</a>
+              <a class="dev-btn" href="/tests/shell.html" target="_blank" rel="noopener" id="test-shell">OPEN SHELL TEST</a>
+            </div>
+          </section>
+
+          <section class="dev-card wide" id="card-instrument">
+            <h2>INSTRUMENT</h2>
+            <p class="dev-note">
+              The real page. If it shows the start screen, click it once: browsers
+              need a click before sound can start.
+            </p>
+            <iframe id="instrument" src="../" title="the instrument"></iframe>
+            <div class="dev-actions">
+              <button class="dev-btn" type="button" id="if-reload">RELOAD INSTRUMENT</button>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <div id="dev-out" role="status" aria-live="polite"></div>
+    </div>
+
+    <noscript>
+      <p class="dev-note">DEV needs JavaScript.</p>
+    </noscript>
+
+    <script type="module" src="/src/dev/main.js"></script>
+  </body>
+</html>

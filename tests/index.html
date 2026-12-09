@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORIFICE — AUDIT</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <style>
+      html, body { overflow: auto; }
+      #app { height: 640px; }
+      #audit {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 430px;
+        z-index: 99999;
+        pointer-events: none;
+        overflow: auto;
+        padding: 10px 12px 40px;
+        background: rgba(18, 17, 13, 0.94);
+        border-left: 2px solid #8a8577;
+        font: 10px/1.45 ui-monospace, Menlo, monospace;
+        color: #e7e0c9;
+      }
+      #audit h1 { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.18em; color: #c6f24a; }
+      #summary { position: sticky; top: -10px; background: #12110d; padding: 5px 0 7px; border-bottom: 1px dashed #8a8577; color: #c6f24a; white-space: pre-wrap; }
+      #log { margin-top: 8px; }
+      #log .p { color: #c6f24a; }
+      #log .f { color: #ff6a2b; }
+      #log .s { color: #8a8577; }
+      #log .cal { color: #e7e0c9; }
+      #log div { white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <div id="app" class="awake">
+      <main id="rack" aria-label="audit room">
+        <div id="world">
+          <svg id="wire-layer" aria-hidden="true"></svg>
+        </div>
+      </main>
+    </div>
+    <aside id="audit">
+      <h1>ORIFICE — AUDIT</h1>
+      <div id="summary">loading…</div>
+      <div id="log"></div>
+    </aside>
+    <script type="module" src="./audit.js"></script>
+  </body>
+</html>

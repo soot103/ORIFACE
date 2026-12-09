@@ -1,0 +1,578 @@
+/* Concrete slabs and bone hardware. Zero radius, hard edges, solid plates. */
+
+/* ------------------------------------------------------------------ panel */
+
+.organ {
+  position: absolute;
+  background: var(--silt);
+  border: 3px solid var(--bone);
+  color: var(--bone);
+  margin: var(--mr-y, 0) 0 0 var(--mr-x, 0);
+  touch-action: none;
+  z-index: 10;
+}
+
+.organ.dragging,
+.organ.lift {
+  z-index: 6000 !important;
+}
+
+/* The hard offset shadow is a baked Bayer tile of the module's tint. The
+   clip is the shadow's L, so dither never crosses the panel's own border. */
+.organ::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate(8px, 8px);
+  background-image: var(--tile-tint);
+  background-size: 8px 8px;
+  clip-path: polygon(
+    calc(100% - 8px) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(100% - 8px),
+    calc(100% - 8px) calc(100% - 8px)
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.organ[data-tint='audio'] { --tint: var(--glow-audio); --tile-tint: var(--tile-audio); }
+.organ[data-tint='cv'] { --tint: var(--glow-cv); --tile-tint: var(--tile-cv); }
+.organ[data-tint='gate'] { --tint: var(--glow-gate); --tile-tint: var(--tile-gate); }
+.organ[data-tint='seq'] { --tint: var(--glow-seq); --tile-tint: var(--tile-seq); }
+.organ[data-tint='bone'] { --tint: var(--bone); --tile-tint: var(--tile-bone); }
+
+/* The border carries the signal, not the text. */
+.organ::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--tint, var(--bone));
+  opacity: var(--level, 0);
+  pointer-events: none;
+  z-index: 3;
+  mix-blend-mode: screen;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.organ-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  background: var(--bone);
+  color: var(--abyss);
+  border-bottom: 3px solid var(--abyss);
+  cursor: grab;
+}
+
+.organ-head:active {
+  cursor: grabbing;
+}
+
+.organ-name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.organ-tag {
+  margin-left: auto;
+  flex: 0 0 auto;
+  background: var(--abyss);
+  color: var(--bone);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  padding: 5px 6px;
+  text-transform: uppercase;
+}
+
+.organ-x {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  background: var(--abyss);
+  color: var(--bone);
+  border: 0;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+.organ-x:hover,
+.organ-x:focus-visible {
+  background: var(--wound);
+  color: var(--abyss);
+  outline: none;
+}
+
+/* ------------------------------------------------------------------ body */
+
+.organ-body {
+  position: relative;
+  padding: 8px;
+  background-color: var(--silt);
+  background-image: var(--tile-siltHi-25);
+  background-size: 8px 8px;
+}
+
+.organ-display {
+  display: block;
+  box-sizing: content-box;
+  margin: 0 auto 8px;
+  max-width: 100%;
+  height: auto;
+  border: 2px solid var(--slag);
+  background: var(--abyss);
+  touch-action: none;
+}
+
+.organ-display.editable {
+  cursor: crosshair;
+}
+
+.organ-grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: start;
+}
+
+.holes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 1px;
+}
+
+.holes.out {
+  align-items: center;
+}
+
+.holes.empty {
+  min-width: 0;
+}
+
+.hole {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.hole-label {
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--ash);
+  background: var(--silt);
+  padding: 4px 5px;
+  text-align: center;
+  min-width: 30px;
+}
+
+/* ------------------------------------------------------------------ jack */
+
+.jack {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: var(--void);
+  border: 3px solid var(--bone);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.9);
+  cursor: crosshair;
+}
+
+.jack::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  background: var(--void);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.9);
+}
+
+.jack.lit {
+  border-color: var(--sig, var(--bone));
+}
+
+.jack.lit::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background-image: var(--sig-tile, var(--tile-bone));
+  background-size: 8px 8px;
+  -webkit-mask-image: radial-gradient(circle, transparent 0 52%, #000 53% 76%, transparent 77%);
+  mask-image: radial-gradient(circle, transparent 0 52%, #000 53% 76%, transparent 77%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.jack:hover,
+.jack:focus-visible {
+  border-color: var(--glow-audio);
+  outline: none;
+}
+
+.jack.open {
+  border-width: 5px;
+  border-color: var(--glow-gate);
+}
+
+.jack.flinch {
+  animation: jack-flinch 120ms steps(2, end) 2;
+  opacity: 0.45;
+}
+
+.jack.armed {
+  border-color: var(--wound);
+  animation: jack-pulse 900ms steps(2, end) infinite;
+}
+
+.jack.arrival {
+  border-color: var(--static);
+  box-shadow: 0 0 0 3px var(--sig, var(--glow-audio));
+}
+
+/* The clock's output hole, lit by the transport's own beat. */
+.jack.beat {
+  border-color: var(--static);
+  box-shadow: 0 0 0 4px var(--sig, var(--glow-gate));
+}
+
+.knob.lit .knob-dial {
+  border-color: var(--sig, var(--bone));
+}
+
+.knob.arrival .knob-dial {
+  border-color: var(--static);
+}
+
+#play.beat {
+  background: var(--glow-gate);
+  border-color: var(--static);
+  color: var(--abyss);
+}
+
+@keyframes jack-pulse {
+  0%, 100% { border-color: var(--glow-gate); }
+  50% { border-color: var(--wound); }
+}
+
+@keyframes jack-flinch {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+}
+
+/* --------------------------------------------------------------- controls */
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  align-items: start;
+  min-width: 0;
+}
+
+.prow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--slag);
+}
+
+.prow:not([data-kind='knob']) {
+  grid-column: 1 / -1;
+}
+
+.prow[data-kind='knob'] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 3px 0 5px;
+  border-bottom: 0;
+}
+
+.prow[data-kind='knob'] .pvalue {
+  margin-top: 1px;
+}
+
+.prow:last-of-type {
+  border-bottom: 0;
+}
+
+.ptext {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.plabel {
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--ash);
+  background: var(--silt);
+  padding: 4px 6px;
+  text-transform: uppercase;
+}
+
+.pvalue {
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--bone);
+  background: var(--silt);
+  padding: 4px 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Drag feedback: the readout is the loudest thing while you turn. */
+.prow.dragging .pvalue {
+  transform: scale(1.4);
+  transform-origin: left center;
+  color: var(--static);
+}
+
+.knob.dragging .knob-arc {
+  filter: drop-shadow(0 0 5px var(--glow-audio));
+}
+
+/* ------------------------------------------------------------------- knob */
+
+.knob {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  cursor: ns-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.knob-arc {
+  position: absolute;
+  inset: 0;
+  width: 44px;
+  height: 44px;
+  transform: rotate(135deg);
+  pointer-events: none;
+}
+
+.arc-track {
+  fill: none;
+  stroke: var(--slag);
+  stroke-width: 3;
+  stroke-dasharray: 84.8 113.1;
+}
+
+.arc-value {
+  fill: none;
+  stroke: var(--glow-audio);
+  stroke-width: 4;
+  stroke-linecap: butt;
+  stroke-dashoffset: 0;
+}
+
+.knob.modulatable .arc-value {
+  stroke: var(--glow-cv);
+}
+
+.knob.cv .arc-value {
+  stroke: var(--glow-cv);
+}
+
+.knob.cv.cv-live .arc-value {
+  animation: cv-wobble 700ms steps(3, end) infinite;
+}
+
+.knob-dial {
+  position: absolute;
+  inset: 7px;
+  background: var(--silt-hi);
+  border: 3px solid var(--bone);
+  border-radius: 50%;
+}
+
+.knob-dial::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  background: var(--bone);
+}
+
+.knob-notch {
+  position: absolute;
+  left: calc(50% - 2px);
+  bottom: 50%;
+  width: 4px;
+  height: 9px;
+  background: var(--bone);
+  transform-origin: 50% 100%;
+}
+
+.knob.dragging .knob-dial {
+  background: var(--bone);
+}
+
+.knob.dragging .knob-notch {
+  background: var(--abyss);
+}
+
+.knob:focus-visible {
+  outline: 3px solid var(--glow-audio);
+  outline-offset: 2px;
+}
+
+@keyframes cv-wobble {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(1.5px, -1px); }
+  66% { transform: translate(-1.5px, 1px); }
+}
+
+/* ---------------------------------------------------------------- stepper */
+
+.stepper {
+  flex: 0 0 auto;
+}
+
+.spick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  height: 34px;
+  padding: 4px 6px;
+  background: var(--abyss);
+  color: var(--bone);
+  border: 3px solid var(--bone);
+  cursor: pointer;
+}
+
+.spick:hover,
+.spick:focus-visible {
+  border-color: var(--glow-gate);
+  outline: none;
+}
+
+.spick-glyph {
+  width: 28px;
+  height: 20px;
+  fill: none;
+  stroke: var(--glow-gate);
+  stroke-width: 2;
+  stroke-linejoin: miter;
+}
+
+.spick-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--bone);
+}
+
+/* ----------------------------------------------------------------- toggle */
+
+.toggle {
+  flex: 0 0 auto;
+  min-width: 54px;
+  min-height: 34px;
+  padding: 5px 8px;
+  background: transparent;
+  color: var(--bone);
+  border: 3px solid var(--bone);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.toggle.on {
+  background: var(--glow-gate);
+  border-color: var(--glow-gate);
+  color: var(--abyss);
+}
+
+/* A switch waits for its clock. It reads as inactive even when its stored
+   state is ON; an ON switch stays clickable only so it can be turned off. */
+.toggle.gated {
+  background: transparent;
+  border-color: var(--ash);
+  color: var(--ash);
+}
+
+.toggle.gated.on {
+  background: var(--slag);
+  border-color: var(--ash);
+  color: var(--bone);
+}
+
+.toggle:disabled {
+  cursor: not-allowed;
+}
+
+.toggle:focus-visible {
+  outline: 3px solid var(--glow-audio);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- actions */
+
+.organ-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.abtn {
+  flex: 1;
+  background: var(--wound);
+  color: var(--abyss);
+  border: 3px solid var(--bone);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+
+.abtn:hover,
+.abtn:focus-visible {
+  background: var(--glow-gate);
+  outline: none;
+}
+
+/* ---------------------------------------------------------------- glyph */
+
+.organ-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--slag);
+}
+
+.organ-glyph {
+  display: block;
+  width: 64px;
+  height: 28px;
+  opacity: 0.85;
+}

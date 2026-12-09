@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ORIFICE — SHELL</title>
+    <style>
+      html, body { margin: 0; background: #12110d; }
+      #audit {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 430px;
+        overflow: auto;
+        padding: 10px 12px 40px;
+        background: rgba(18, 17, 13, 0.94);
+        border-right: 2px solid #8a8577;
+        font: 10px/1.45 ui-monospace, Menlo, monospace;
+        color: #e7e0c9;
+      }
+      #audit h1 { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.18em; color: #c6f24a; }
+      #summary { position: sticky; top: -10px; background: #12110d; padding: 5px 0 7px; border-bottom: 1px dashed #8a8577; color: #c6f24a; white-space: pre-wrap; }
+      #log { margin-top: 8px; }
+      #log .p { color: #c6f24a; }
+      #log .f { color: #ff6a2b; }
+      #log div { white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <aside id="audit">
+      <h1>ORIFICE — THE APP ITSELF</h1>
+      <div id="summary">loading…</div>
+      <div id="log"></div>
+    </aside>
+    <script type="module" src="./shell.js"></script>
+  </body>
+</html>
